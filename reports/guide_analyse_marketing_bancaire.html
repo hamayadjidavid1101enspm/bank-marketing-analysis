@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Guide Analyse Marketing Bancaire</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="guide_pdf.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Guide Analyse Marketing Bancaire</h1>
+</header>
+<h1 id="guide-pratique-danalyse-de-donnees">Guide Pratique d’Analyse de Donnees</h1>
+<h2 id="projet-marketing-bancaire">Projet : Marketing bancaire</h2>
+<p>Date : 5 avril 2026</p>
+<p>Ce document t’explique, pas a pas, comment mener une analyse de donnees sur le dataset de marketing bancaire portugais, construire un projet propre, interpreter les resultats, puis publier le travail sur GitHub. Il est ecrit pour une personne debutante, avec un ton tres pratique.</p>
+<h2 id="contexte-du-dataset">1. Contexte du dataset</h2>
+<p>Les donnees concernent des campagnes de marketing direct menees par telephone par une banque portugaise. L’objectif est de predire si un client va souscrire ou non a un depot a terme. La variable cible est <code>y</code>, avec deux valeurs possibles :</p>
+<ul>
+<li><code>yes</code> : le client souscrit</li>
+<li><code>no</code> : le client ne souscrit pas</li>
+</ul>
+<p>Dans le dossier de travail actuel, le fichier le plus riche est <code>bank-additional-full.csv</code>. Il contient 41 188 lignes et 21 colonnes, dont la variable cible <code>y</code>.</p>
+<h2 id="reponse-a-ta-question-est-ce-que-le-travail-deja-fait-repond-a-lobjectif">2. Reponse a ta question : est-ce que le travail deja fait repond a l’objectif ?</h2>
+<p>Non, pas encore completement.</p>
+<p>Le travail deja realise est un bon debut, mais il ne repond qu’en partie a l’objectif final. D’apres le contenu actuel du dossier, voici ce qui a deja ete fait :</p>
+<ul>
+<li>les donnees ont ete extraites et sont disponibles en CSV</li>
+<li>plusieurs graphiques d’exploration ont deja ete generes</li>
+<li>une premiere comparaison de modeles a ete realisee</li>
+<li>une importance des variables a ete produite</li>
+</ul>
+<p>En revanche, il manque encore plusieurs elements essentiels pour dire que le projet est vraiment termine, propre et publiable sur GitHub :</p>
+<ul>
+<li>le notebook principal n’est pas encore reconstruit de maniere reproductible</li>
+<li>il n’y a pas encore de code source organise pour relancer toute l’analyse</li>
+<li>il n’y a pas pas encore de <code>README.md</code> expliquant le projet</li>
+<li>il n’y a pas encore de fichier d’environnement comme <code>requirements.txt</code></li>
+<li>il n’y a pas encore de structure Git claire</li>
+<li>il n’y a pas encore de conclusion metier redigee proprement</li>
+</ul>
+<p>En d’autres termes, l’analyse a commence, mais le projet n’est pas encore transforme en livrable complet.</p>
+<h2 id="ce-qui-a-deja-ete-observe-dans-le-travail-actuel">3. Ce qui a deja ete observe dans le travail actuel</h2>
+<p>Le dossier contient deja plusieurs visuels utiles. Ils montrent qu’une partie de l’exploration et de la modelisation a bien ete lancee.</p>
+<figure>
+<img src="../figures/target_distribution.png" alt="Distribution de la variable cible" /><figcaption aria-hidden="true">Distribution de la variable cible</figcaption>
+</figure>
+<p>La variable cible est tres desequilibree : environ 88,7 % de <code>no</code> contre 11,3 % de <code>yes</code>. Cela veut dire qu’il faut eviter de juger le modele uniquement avec l’accuracy.</p>
+<figure>
+<img src="../figures/evaluation.png" alt="Evaluation des modeles" /><figcaption aria-hidden="true">Evaluation des modeles</figcaption>
+</figure>
+<p>Les courbes ROC deja generees montrent qu’un <code>Gradient Boosting</code> semble etre le meilleur des trois modeles compares, avec une AUC d’environ <code>0.800</code>, devant <code>Random Forest</code> a <code>0.775</code> et la <code>Regression Logistique</code> a <code>0.757</code>.</p>
+<p>La matrice de confusion du <code>Random Forest</code> montre aussi une limite importante : meme si le modele classe bien beaucoup de cas <code>no</code>, il manque encore une partie importante des vrais <code>yes</code>. Cela signifie que le modele peut etre utile, mais qu’il doit encore etre ajuste si l’objectif est de mieux detecter les clients susceptibles de souscrire.</p>
+<figure>
+<img src="../figures/feature_importance.png" alt="Importance des variables" /><figcaption aria-hidden="true">Importance des variables</figcaption>
+</figure>
+<p>Les variables qui ressortent deja comme importantes sont notamment <code>euribor3m</code>, <code>campaign</code>, <code>age</code>, <code>nr.employed</code> et <code>emp.var.rate</code>. Cela donne de bonnes pistes d’interpretation, mais ces resultats doivent etre documentes et relies a une question metier claire.</p>
+<h2 id="stack-technologique-recommandee">4. Stack technologique recommandee</h2>
+<p>Voici la stack la plus adaptee pour un debutant qui veut faire un travail propre, comprehensible et publiable.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Outil recommande</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Langage</td>
+<td>Python</td>
+<td>Le standard le plus utilise en analyse de donnees</td>
+</tr>
+<tr class="even">
+<td>Exploration</td>
+<td>Jupyter Notebook</td>
+<td>Ideal pour apprendre et melanger code, texte et graphiques</td>
+</tr>
+<tr class="odd">
+<td>Manipulation des donnees</td>
+<td>pandas, numpy</td>
+<td>Pour charger, nettoyer et transformer les donnees</td>
+</tr>
+<tr class="even">
+<td>Visualisation</td>
+<td>matplotlib, seaborn</td>
+<td>Pour produire des graphiques lisibles</td>
+</tr>
+<tr class="odd">
+<td>Machine learning</td>
+<td>scikit-learn</td>
+<td>Pour construire les modeles de classification</td>
+</tr>
+<tr class="even">
+<td>Gestion du desequilibre</td>
+<td>imbalanced-learn</td>
+<td>Utile si tu veux tester du sur-echantillonnage comme SMOTE</td>
+</tr>
+<tr class="odd">
+<td>Sauvegarde de modeles</td>
+<td>joblib</td>
+<td>Pour enregistrer un modele entraine</td>
+</tr>
+<tr class="even">
+<td>Versionning</td>
+<td>Git</td>
+<td>Pour suivre les modifications du projet</td>
+</tr>
+<tr class="odd">
+<td>Publication</td>
+<td>GitHub</td>
+<td>Pour rendre le projet visible et partageable</td>
+</tr>
+<tr class="even">
+<td>Editeur</td>
+<td>VS Code</td>
+<td>Pratique pour coder, utiliser Git et manipuler les notebooks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="structure-de-projet-conseillee">5. Structure de projet conseillee</h2>
+<p>Je te conseille d’organiser ton projet comme ceci :</p>
+<pre class="text"><code>bank-marketing-analysis/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── figures/
+├── notebooks/
+│   ├── 01_exploration.ipynb
+│   └── 02_modelisation.ipynb
+├── src/
+│   ├── data_preparation.py
+│   ├── train.py
+│   └── evaluate.py
+├── reports/
+│   ├── guide_analyse_marketing_bancaire.md
+│   └── guide_analyse_marketing_bancaire.pdf
+├── README.md
+├── requirements.txt
+└── .gitignore</code></pre>
+<p>Cette structure permet de separer les donnees, les notebooks, les figures, le code source et les documents.</p>
+<h2 id="etape-par-etape-pour-atteindre-lobjectif">6. Etape par etape pour atteindre l’objectif</h2>
+<h3 id="etape-1.-preparer-lenvironnement-de-travail">Etape 1. Preparer l’environnement de travail</h3>
+<p>Installe Python si ce n’est pas deja fait, puis cree un environnement virtuel pour isoler les dependances du projet.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>python <span class="op">-</span>m venv <span class="op">.</span><span class="fu">venv</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">venv</span>\Scripts\activate</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>pip install pandas numpy matplotlib seaborn scikit<span class="op">-</span>learn imbalanced<span class="op">-</span>learn jupyter joblib</span></code></pre></div>
+<p>Ensuite, cree un fichier <code>requirements.txt</code> :</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pip freeze <span class="op">&gt;</span> requirements<span class="op">.</span><span class="fu">txt</span></span></code></pre></div>
+<p>Resultat attendu : tu peux lancer Python et importer les bibliotheques sans erreur.</p>
+<h3 id="etape-2.-organiser-les-fichiers-du-projet">Etape 2. Organiser les fichiers du projet</h3>
+<p>Place les CSV originaux dans <code>data/raw/</code>. Garde les donnees transformees dans <code>data/processed/</code>. Place toutes les figures dans <code>figures/</code>.</p>
+<p>L’idee importante est la suivante : les donnees brutes ne doivent pas etre modifiees directement. Si tu nettoies des donnees, tu enregistres le resultat dans un autre dossier.</p>
+<h3 id="etape-3.-initialiser-git-des-le-debut">Etape 3. Initialiser Git des le debut</h3>
+<p>Dans le dossier du projet :</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>git init</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>git add <span class="op">.</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>git commit <span class="op">-</span>m <span class="st">&quot;Initialisation du projet bank marketing analysis&quot;</span></span></code></pre></div>
+<p>Ajoute aussi un fichier <code>.gitignore</code> pour eviter d’envoyer les fichiers inutiles :</p>
+<pre class="text"><code>.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pkl
+*.joblib</code></pre>
+<p>Resultat attendu : ton projet commence a avoir un historique clair.</p>
+<h3 id="etape-4.-comprendre-les-donnees-avant-de-modeliser">Etape 4. Comprendre les donnees avant de modeliser</h3>
+<p>Avant de construire un modele, il faut comprendre les variables.</p>
+<p>Tu dois identifier :</p>
+<ul>
+<li>la variable cible <code>y</code></li>
+<li>les variables numeriques</li>
+<li>les variables categorielle</li>
+<li>les valeurs manquantes ou inconnues</li>
+<li>les variables potentiellement sensibles ou difficiles a interpreter</li>
+</ul>
+<p>Exemple de cellule utile dans le notebook :</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">&quot;data/raw/bank-additional-full.csv&quot;</span>, sep<span class="op">=</span><span class="st">&quot;;&quot;</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.info())</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">&quot;y&quot;</span>].value_counts(normalize<span class="op">=</span><span class="va">True</span>))</span></code></pre></div>
+<p>Resultat attendu : tu sais ce que contient le dataset, combien il y a de lignes et quelles colonnes sont disponibles.</p>
+<h3 id="etape-5.-faire-une-analyse-exploratoire-des-donnees">Etape 5. Faire une analyse exploratoire des donnees</h3>
+<p>L’analyse exploratoire doit repondre a des questions simples :</p>
+<ul>
+<li>combien de clients ont souscrit</li>
+<li>quelles categories de clients souscrivent le plus</li>
+<li>quelles variables numeriques semblent distinguer <code>yes</code> et <code>no</code></li>
+<li>quelles variables sont fortement correlees</li>
+</ul>
+<p>Quelques graphiques utiles :</p>
+<ul>
+<li>distribution de la variable cible</li>
+<li>repartition des souscriptions par metier</li>
+<li>boxplots pour <code>age</code>, <code>campaign</code>, <code>duration</code></li>
+<li>matrice de correlation des variables numeriques</li>
+</ul>
+<p>Important : un graphique n’a de valeur que s’il est accompagne d’une interpretation claire.</p>
+<h3 id="etape-6.-nettoyer-et-preparer-les-donnees">Etape 6. Nettoyer et preparer les donnees</h3>
+<p>Cette etape consiste a rendre les donnees exploitables pour les modeles.</p>
+<p>Actions a prevoir :</p>
+<ul>
+<li>verifier les doublons</li>
+<li>traiter les modalites <code>unknown</code></li>
+<li>encoder les variables categorielle</li>
+<li>separer <code>X</code> et <code>y</code></li>
+<li>creer un jeu d’entrainement et un jeu de test</li>
+</ul>
+<p>Exemple :</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df.drop(columns<span class="op">=</span><span class="st">&quot;y&quot;</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">&quot;y&quot;</span>].<span class="bu">map</span>({<span class="st">&quot;no&quot;</span>: <span class="dv">0</span>, <span class="st">&quot;yes&quot;</span>: <span class="dv">1</span>})</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    X, y, test_size<span class="op">=</span><span class="fl">0.2</span>, stratify<span class="op">=</span>y, random_state<span class="op">=</span><span class="dv">42</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<h3 id="etape-7.-faire-attention-aux-pieges-methodologiques">Etape 7. Faire attention aux pieges methodologiques</h3>
+<p>Il y a au moins quatre pieges importants dans ce dataset :</p>
+<ol type="1">
+<li><code>y</code> est desequilibree, donc une accuracy elevee peut etre trompeuse.</li>
+<li>La variable <code>duration</code> est tres delicate. Si ton objectif est de predire avant l’appel, tu ne dois pas l’utiliser, car sa valeur n’est connue qu’apres l’appel.</li>
+<li>Le dataset est trie par date. Si tu veux une logique metier plus realiste, tu peux tester une validation temporelle au lieu d’un simple melange aleatoire.</li>
+<li>Certaines variables macroeconomiques sont fortement correlees entre elles, donc il faut interpreter les importances avec prudence.</li>
+</ol>
+<p>Ces points doivent apparaitre dans le rapport final. C’est un signe de maturite analytique.</p>
+<h3 id="etape-8.-construire-un-pipeline-de-preprocessing">Etape 8. Construire un pipeline de preprocessing</h3>
+<p>Le plus propre est d’utiliser <code>ColumnTransformer</code> et <code>Pipeline</code> de <code>scikit-learn</code>.</p>
+<p>Pourquoi ? Parce que cela rend ton projet reproductible et evite de faire des transformations differentes entre l’entrainement et le test.</p>
+<p>Tu peux :</p>
+<ul>
+<li>standardiser les variables numeriques pour certains modeles</li>
+<li>encoder les variables categorielle avec <code>OneHotEncoder</code></li>
+<li>enchainer cela avec un classifieur</li>
+</ul>
+<h3 id="etape-9.-creer-un-modele-de-base">Etape 9. Creer un modele de base</h3>
+<p>Commence toujours par un modele simple. La regression logistique est un bon point de depart.</p>
+<p>L’objectif d’un modele de base n’est pas d’etre parfait. Il sert a avoir une reference pour savoir si les modeles plus complexes apportent un vrai gain.</p>
+<h3 id="etape-10.-comparer-plusieurs-modeles">Etape 10. Comparer plusieurs modeles</h3>
+<p>Je te conseille de comparer au minimum :</p>
+<ul>
+<li>Regression Logistique</li>
+<li>Random Forest</li>
+<li>Gradient Boosting</li>
+</ul>
+<p>Ensuite, si tu veux aller plus loin :</p>
+<ul>
+<li>XGBoost ou LightGBM</li>
+<li>gestion du desequilibre avec <code>class_weight</code> ou SMOTE</li>
+<li>ajustement du seuil de decision</li>
+</ul>
+<h3 id="etape-11.-evaluer-les-modeles-correctement">Etape 11. Evaluer les modeles correctement</h3>
+<p>Vu le desequilibre de la cible, ne te limite pas a l’accuracy.</p>
+<p>Les metriques a regarder sont :</p>
+<ul>
+<li>ROC-AUC</li>
+<li>Precision</li>
+<li>Recall</li>
+<li>F1-score</li>
+<li>matrice de confusion</li>
+<li>idealement PR-AUC</li>
+</ul>
+<p>Si ton but metier est de mieux detecter les clients susceptibles de souscrire, alors le <code>recall</code> sur la classe positive devient tres important.</p>
+<h3 id="etape-12.-interpreter-les-resultats">Etape 12. Interpreter les resultats</h3>
+<p>Une bonne analyse ne s’arrete pas a “le modele marche”. Elle doit repondre a :</p>
+<ul>
+<li>quel modele semble le meilleur et pourquoi</li>
+<li>quelles variables influencent le plus la prediction</li>
+<li>quelles limites restent presentes</li>
+<li>quelle recommandation metier peut etre tiree</li>
+</ul>
+<p>Exemple d’interpretation a partir du travail actuel :</p>
+<ul>
+<li><code>Gradient Boosting</code> semble etre le meilleur modele parmi ceux compares</li>
+<li>certaines variables economiques paraissent tres influentes</li>
+<li>la classe <code>yes</code> reste difficile a detecter</li>
+<li>il faudra peut-etre ajuster le seuil ou privilegier le rappel plutot que l’accuracy</li>
+</ul>
+<h3 id="etape-13.-rediger-une-conclusion-metier">Etape 13. Rediger une conclusion metier</h3>
+<p>Cette partie est indispensable si tu veux presenter un vrai projet.</p>
+<p>Une conclusion utile doit dire :</p>
+<ul>
+<li>ce que les donnees montrent</li>
+<li>ce que le meilleur modele permet de faire</li>
+<li>ce qu’il ne faut pas sur-interpreter</li>
+<li>quelle decision metier pourrait etre prise</li>
+</ul>
+<p>Exemple : la banque peut utiliser le modele pour mieux cibler certains profils, mais elle doit rester prudente car le modele ne detecte pas encore tous les futurs souscripteurs.</p>
+<h3 id="etape-14.-transformer-le-travail-en-projet-github">Etape 14. Transformer le travail en projet GitHub</h3>
+<p>Pour publier proprement sur GitHub, il faut au minimum :</p>
+<ul>
+<li>un <code>README.md</code></li>
+<li>un ou deux notebooks bien commentes</li>
+<li>les figures enregistrees dans <code>figures/</code></li>
+<li>un <code>requirements.txt</code></li>
+<li>une structure de projet claire</li>
+<li>une conclusion ecrite</li>
+</ul>
+<p>Ton <code>README.md</code> doit expliquer :</p>
+<ul>
+<li>le contexte du dataset</li>
+<li>l’objectif du projet</li>
+<li>la stack utilisee</li>
+<li>comment installer les dependances</li>
+<li>comment lancer l’analyse</li>
+<li>les principaux resultats</li>
+<li>les limites du travail</li>
+</ul>
+<h3 id="etape-15.-publier-sur-github">Etape 15. Publier sur GitHub</h3>
+<p>Une fois ton depot cree sur GitHub :</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>git branch <span class="op">-</span>M main</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>git remote add origin https<span class="op">://</span>github<span class="op">.</span><span class="fu">com</span><span class="op">/</span>TON<span class="op">-</span>USERNAME<span class="op">/</span>bank<span class="op">-</span>marketing<span class="op">-</span>analysis<span class="op">.</span><span class="fu">git</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>git add <span class="op">.</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>git commit <span class="op">-</span>m <span class="st">&quot;Ajout de l&#39;analyse du dataset bank marketing&quot;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>git push <span class="op">-</span>u origin main</span></code></pre></div>
+<p>Resultat attendu : ton projet est visible en ligne, lisible et reproductible.</p>
+<h2 id="plan-de-travail-conseille-pour-un-debutant">7. Plan de travail conseille pour un debutant</h2>
+<p>Si tu debutes, voici un ordre simple et realiste :</p>
+<ol type="1">
+<li>Jour 1 : installer l’environnement, organiser les fichiers et comprendre le dataset.</li>
+<li>Jour 2 : faire l’analyse exploratoire et produire les premiers graphiques.</li>
+<li>Jour 3 : preparer les donnees et construire un premier modele de base.</li>
+<li>Jour 4 : comparer plusieurs modeles et analyser les metriques.</li>
+<li>Jour 5 : rediger les conclusions, nettoyer le notebook et preparer GitHub.</li>
+<li>Jour 6 : publier le depot et relire le projet comme si tu etais un recruteur.</li>
+</ol>
+<h2 id="checklist-finale-avant-publication">8. Checklist finale avant publication</h2>
+<p>Avant de mettre le projet sur GitHub, verifie que tu peux repondre oui a toutes ces questions :</p>
+<ul>
+<li>est-ce que les donnees sont bien organisees</li>
+<li>est-ce que le notebook peut etre execute de haut en bas sans erreur</li>
+<li>est-ce que les bibliotheques sont listees dans <code>requirements.txt</code></li>
+<li>est-ce que les figures sont enregistrees dans un dossier dedie</li>
+<li>est-ce qu’il y a une vraie interpretation des resultats</li>
+<li>est-ce qu’une conclusion finale est ecrite</li>
+<li>est-ce que le <code>README.md</code> explique comment lancer le projet</li>
+<li>est-ce que Git suit correctement les fichiers utiles</li>
+</ul>
+<h2 id="conclusion-finale-a-ajouter-au-travail-deja-fait">9. Conclusion finale a ajouter au travail deja fait</h2>
+<p>Tu m’as demande si ce qui a ete fait jusqu’ici repond a l’objectif. La reponse honnete est : partiellement.</p>
+<p>Le travail realise jusqu’a present montre deja des elements solides : les donnees ont ete extraites, plusieurs visualisations utiles ont ete produites, une comparaison de modeles a ete lancee et certaines variables importantes ont ete identifiees. On peut deja observer que la variable cible est desequilibree, que certains profils comme les <code>students</code> et <code>retired</code> semblent davantage souscrire, et que le <code>Gradient Boosting</code> parait le plus performant parmi les modeles testes.</p>
+<p>Cependant, l’objectif final n’est pas encore totalement atteint, car le projet n’est pas encore organise comme une analyse complete, reproductible et publiable. Il manque encore un notebook reconstruit proprement, une documentation claire, une structure de depot GitHub, un fichier de dependances et une conclusion metier bien formalisee.</p>
+<p>La bonne conclusion a retenir est donc la suivante : le projet est bien engage, mais il doit maintenant etre consolide, structure et documente pour devenir un vrai portfolio de data analysis. La prochaine etape n’est pas seulement de produire d’autres graphes, mais de transformer le travail actuel en projet professionnel, lisible et relancable de bout en bout.</p>
+<h2 id="recommandation-finale">10. Recommandation finale</h2>
+<p>Si tu veux avancer de maniere efficace, je te conseille cet ordre de priorite :</p>
+<ol type="1">
+<li>reconstruire le notebook <code>01.exploration.ipynb</code></li>
+<li>creer un notebook <code>02_modelisation.ipynb</code></li>
+<li>ajouter <code>README.md</code>, <code>requirements.txt</code> et <code>.gitignore</code></li>
+<li>deplacer les figures dans un dossier <code>figures/</code></li>
+<li>initialiser Git puis publier sur GitHub</li>
+</ol>
+<p>Quand ces cinq points seront faits, tu auras un projet beaucoup plus fort, plus propre et plus presentable.</p>
+</body>
+</html>
+

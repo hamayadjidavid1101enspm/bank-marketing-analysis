@@ -1,0 +1,11 @@
+.venv/
+.git-global-config
+__pycache__/
+.ipynb_checkpoints/
+.jupyter_runtime/
+*.pkl
+*.pyc
+.DS_Store
+.Rhistory
+reports/__pycache__/
+reports/edge-profile/
